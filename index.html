@@ -194,7 +194,74 @@
       var data = google.visualization.arrayToDataTable([
         ['Study / Model', 'Sensitivity', 'Specificity'],
         ['Gulshan et al. (2016)',        97.5, 93.4],
-        ['Ruamviboonsuk et al. (2022)',
+        ['Ruamviboonsuk et al. (2022)',  91.4, 95.4],
+        ['Ting et al. (2017)',           90.5, 91.6]
+      ]);
 
-</body>
-</html>
+      var options = {
+        title: 'Performance of Machine Learning Models in DR Detection',
+        hAxis: { title: 'Study / Model' },
+        vAxis: { title: 'Percentage', minValue: 80, maxValue: 100 },
+        legend: { position: 'bottom' }
+      };
+
+      var chart = new google.visualization.ColumnChart(
+        document.getElementById('chart_div')
+      );
+      chart.draw(data, options);
+    }
+
+    // ===== Validated time stamp (worksheet code) =====
+    // Shows the time of the latest commit to this GitHub repository.
+    async function getLastUpdatedTime() {
+        const username = 'FEPSFY6880974';
+        const repo = 'FY6880974';
+
+        const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+        try {
+            const response = await fetch(url, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/vnd.github.v3+json',
+                }
+            });
+            if (!response.ok) {
+                throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+            }
+            const commits = await response.json();
+            if (commits && commits.length > 0) {
+                const lastCommitDate = new Date(commits[0].commit.committer.date);
+
+                // Displaying the time on load
+                document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+            } else {
+                document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+            }
+        } catch (error) {
+            console.error('Error fetching the last updated time:', error);
+            document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+        }
+    }
+    // Function to verify the last update time by re-fetching it from the API
+    async function verifyLastUpdatedTime() {
+        document.getElementById('last-updated').innerText = 'Verifying...';
+        await getLastUpdatedTime();
+        alert("Last modified time has been successfully verified from GitHub API.");
+    }
+
+    // ===== Word count (worksheet code) =====
+    // Counts only the article sections: the abstract and reference list are left out.
+    function displayWordCount(sectionId, outputId) {
+      const text = document.getElementById(sectionId).textContent;
+      const wordArray = text.trim().split(/\s+/);
+      const wordCount = wordArray.length;
+      return wordCount;
+    }
+    function displayTotalWordCount() {
+      const BackgroundCount  = displayWordCount("background");
+      const MLCount          = displayWordCount("ml-diagnosis");
+      const EvidenceCount    = displayWordCount("evidence");
+      const LimitationsCount = displayWordCount("limitations");
+      const ConclusionCount  = displayWordCount("conclusion");
+      const totalWordCount = BackgroundCount + MLCount + EvidenceCount + LimitationsCount + ConclusionCount;
+      document.getElementById("totalWordCount").innerText = `Total word count:
