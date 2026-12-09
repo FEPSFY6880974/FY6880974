@@ -26,6 +26,40 @@
       font-size: 1.8rem;
     }
 
+    .banner {
+      display: block;
+      max-width: 100%;
+      max-height: 90px;
+      margin: 0 auto 12px;
+    }
+
+    figure {
+      margin: 20px 0 0;
+    }
+
+    figcaption {
+      font-size: 0.9rem;
+      font-style: italic;
+      margin-top: 8px;
+    }
+
+    .cite {
+      color: #1b5da3;
+      text-decoration: none;
+    }
+
+    .cite:hover {
+      text-decoration: underline;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section[id], figure[id] {
+      scroll-margin-top: 10px;
+    }
+
     main {
       display: grid;
       grid-template-columns: 250px 1fr;
@@ -153,8 +187,7 @@
         ['Study / Model', 'Sensitivity', 'Specificity'],
         ['Gulshan et al. (2016)',        97.5, 93.4],
         ['Ruamviboonsuk et al. (2022)',  91.4, 95.4],
-        ['Ting et al. (2017)',           90.5, 91.6],
-        ['Google AI (pilot)',            92.0, 94.0]
+        ['Ting et al. (2017)',           90.5, 91.6]
       ]);
 
       var options = {
@@ -176,9 +209,14 @@
       timestampElement.textContent = now.toLocaleString();
     }
 
+    // Counts the article text EXCLUDING the abstract and reference list
+    // (as the marking criteria require). The chart is also skipped, because
+    // Google Charts adds its own axis labels as text.
     function countWords() {
-      const article = document.getElementById('article-text').innerText;
-      const words = article
+      const copy = document.getElementById('article-text').cloneNode(true);
+      copy.querySelectorAll('#abstract, #references, #chart_div')
+          .forEach(el => el.remove());
+      const words = copy.textContent
         .trim()
         .replace(/\s+/g, ' ')
         .split(' ')
@@ -192,6 +230,9 @@
 <body>
 
 <header>
+  <!-- University banner: put the banner image in the same folder as this page
+       and change the file name below to match it. -->
+  <img class="banner" src="university-banner.png" alt="University of Surrey banner">
   <h1>How Machine Learning Is Transforming Early Detection of Diabetic Retinopathy</h1>
 </header>
 
@@ -199,19 +240,20 @@
   <nav>
     <h2>Contents</h2>
     <ul>
-      <li><a href="#abstract">abstraction</a></li>
+      <li><a href="#abstract">Abstract</a></li>
       <li><a href="#background">Background</a></li>
       <li><a href="#ml-diagnosis">How Machine Learning Enhances Early Diagnosis</a></li>
       <li><a href="#evidence">Evidence from Research Studies</a></li>
       <li><a href="#limitations">Limitations and Ongoing Challenges</a></li>
       <li><a href="#table">Table 1</a></li>
+      <li><a href="#figure1">Figure 1</a></li>
       <li><a href="#conclusion">Conclusion</a></li>
       <li><a href="#references">References</a></li>
     </ul>
 
     <div class="meta-box">
       <strong>Utilities</strong><br>
-      Word count (article): <span id="wordCount">0</span><br>
+      Word count (excl. abstract &amp; references): <span id="wordCount">0</span><br>
       Last submitted: <span id="timestamp">Not submitted yet</span><br><br>
       <button onclick="addTimestamp()">Submit Article</button>
     </div>
@@ -219,9 +261,9 @@
 
   <div id="article-text">
 
-    <!-- abstraction -->
+    <!-- Abstract -->
     <section id="abstract">
-      <h2>abstraction:</h2>
+      <h2>Abstract</h2>
       <p>
         Diabetic retinopathy (DR) is one of the most common complications of diabetes and continues to be a primary cause of avoidable blindness globally. As global rates of diabetes continue to rise, there is an escalating need for screening programmes capable of detecting initial retinal changes prior to significant vision loss. Conventional screening approaches depend on trained ophthalmologists to manually assess retinal images, a process that is time-consuming, labour-intensive and susceptible to inconsistencies. In response to these challenges, machine learning (ML) has emerged as a promising technological tool capable of increasing both the speed and accuracy of early DR detection. This article evaluates how machine learning models contribute to improved diagnosis by reviewing current research, examining their strengths and limitations and considering their future role in clinical practice.
       </p>
@@ -229,7 +271,7 @@
 
     <!-- Background -->
     <section id="background">
-      <h2>Background:</h2>
+      <h2>Background</h2>
       <p>
         Diabetic retinopathy occurs as a result of prolonged high blood glucose levels, damaging the small blood vessels in the retina. Initially, the symptoms may be mild or completely absent, which is why regular screening is essential for early intervention. However, many healthcare systems struggle to meet the growing demand for screening due to a lack of trained specialists and increasing numbers of diabetic patients. Manual assessment requires expertise and can be affected by fatigue, inconsistent lighting conditions or personal judgment. Furthermore, large-scale screening programmes generate thousands of images, creating significant backlogs that delay diagnosis. These challenges highlight the need for scalable and consistent diagnostic tools, which is where machine learning offers substantial potential.
       </p>
@@ -237,7 +279,7 @@
 
     <!-- How ML Enhances Early Diagnosis -->
     <section id="ml-diagnosis">
-      <h2>How Machine Learning Enhances Early Diagnosis:</h2>
+      <h2>How Machine Learning Enhances Early Diagnosis</h2>
       <p>
         Machine learning, deep learning entails training computer models to detect patterns within large datasets. DR detection algorithms—convolutional neural networks (CNNs)—are trained on thousands of retinal fundus images annotated by experts. Through repeated exposure, these models learn important signs of early retinal injury, such as microaneurysms, haemorrhages and exudates.
       </p>
@@ -248,12 +290,12 @@
 
     <!-- Evidence -->
     <section id="evidence">
-      <h2>Evidence from Research Studies:</h2>
+      <h2>Evidence from Research Studies</h2>
       <p>
-        An increasing number of studies support the use of machine learning in DR detection. A cited study by Gulshan et al. (2016), who developed a deep learning model that achieved sensitivity and specificity comparable to a panel of ophthalmologists, demonstrated that automated systems could operate at a performance level similar to expert doctors when analysing retinal images.
+        An increasing number of studies support the use of machine learning in DR detection. A cited study by <a class="cite" href="#ref-gulshan">Gulshan et al. (2016)</a>, who developed a deep learning model that achieved sensitivity and specificity comparable to a panel of ophthalmologists, demonstrated that automated systems could operate at a performance level similar to expert doctors when analysing retinal images.
       </p>
       <p>
-        Recent studies have continued to build on this foundation. Ruamviboonsuk et al. (2022) evaluated a real-time screening system in a community clinical setting, observing accuracy levels exceeding 94%. Importantly, their research highlighted the effectiveness of ML models beyond controlled laboratory conditions, showing their potential for real-world applicability. Additionally, a report from King’s College London (2024) demonstrated how large NHS datasets can be used to train AI models that optimise diabetic eye screening, highlighting the growing integration of machine learning into national healthcare systems. :contentReference[oaicite:3]{index=3}
+        Recent studies have continued to build on this foundation. <a class="cite" href="#ref-ruamviboonsuk">Ruamviboonsuk et al. (2022)</a> evaluated a real-time screening system in a community clinical setting, observing accuracy levels exceeding 94%. Importantly, their research highlighted the effectiveness of ML models beyond controlled laboratory conditions, showing their potential for real-world applicability. Additionally, a report from <a class="cite" href="#ref-kcl">King’s College London (2024)</a> demonstrated how large NHS datasets can be used to train AI models that optimise diabetic eye screening, highlighting the growing integration of machine learning into national healthcare systems.
       </p>
       <p>
         Beyond accuracy, ML systems also contribute to shorter screening times. Automated analysis can review thousands of images in a fraction of the time required by human graders, greatly reducing screening bottlenecks. This increased efficiency can be particularly valuable in regions where healthcare resources are limited, enabling more patients to be screened in less time.
@@ -277,7 +319,7 @@
 
           <tbody>
             <tr>
-              <td>Gulshan et al.</td>
+              <td><a class="cite" href="#ref-gulshan">Gulshan et al.</a></td>
               <td>2016</td>
               <td>Deep convolutional neural network</td>
               <td>97.5</td>
@@ -286,7 +328,7 @@
             </tr>
 
             <tr>
-              <td>Ruamviboonsuk et al.</td>
+              <td><a class="cite" href="#ref-ruamviboonsuk">Ruamviboonsuk et al.</a></td>
               <td>2022</td>
               <td>Real-time deep learning screening system</td>
               <td>≈91.4</td>
@@ -295,7 +337,7 @@
             </tr>
 
             <tr>
-              <td>King’s College London AI model</td>
+              <td><a class="cite" href="#ref-kcl">King’s College London</a> AI model</td>
               <td>2024</td>
               <td>Retrospective NHS data-based ML model</td>
               <td>—</td>
@@ -309,13 +351,16 @@
       </section>
 
       <!-- Chart -->
-      <div id="chart_div" style="width: 100%; height: 400px; margin-top: 20px;"></div>
+      <figure id="figure1">
+        <div id="chart_div" style="width: 100%; height: 400px;"></div>
+        <figcaption>Figure 1. Sensitivity and specificity (%) of deep learning models for detecting referable diabetic retinopathy, using data from <a class="cite" href="#ref-gulshan">Gulshan et al. (2016)</a>, <a class="cite" href="#ref-ting">Ting et al. (2017)</a> and <a class="cite" href="#ref-ruamviboonsuk">Ruamviboonsuk et al. (2022)</a> (Author-created).</figcaption>
+      </figure>
 
     </section>
 
     <!-- Limitations -->
     <section id="limitations">
-      <h2>Limitations and Ongoing Challenges:</h2>
+      <h2>Limitations and Ongoing Challenges</h2>
       <p>
         Despite the clear benefits, several challenges must be overcome before machine learning can be trusted as a screening tool. One major limitation is generalisability. Many ML models are developed on high-quality images obtained using high-quality equipment. When applied in real-life settings, where images vary in quality, lighting and resolution, performance may decrease. 
       </p>
@@ -329,7 +374,7 @@
 
     <!-- Conclusion -->
     <section id="conclusion">
-      <h2>Conclusion:</h2>
+      <h2>Conclusion</h2>
       <p>
         Research consistently shows that ML models can match or surpass human performance in evaluating retinal images, while also processing large volumes of data rapidly and consistently. Although challenges remain—such as ensuring generalisability, reducing bias and meeting regulatory requirements—ongoing progress in machine learning and medical imaging suggests that these obstacles can be overcome. As technology progresses and more robust clinical validation is conducted, machine learning is likely to become an increasingly important tool in global efforts to prevent diabetes-related vision loss.
       </p>
@@ -339,26 +384,35 @@
     <section id="references">
       <h2>References</h2>
 
-      <p>
+      <!-- Add "(Accessed: day month year)" after each URL, using the date you actually viewed it. -->
+      <p id="ref-gulshan">
         Gulshan, V. et al. (2016) ‘Development and validation of a deep learning algorithm for detection of diabetic retinopathy in retinal fundus photographs’, <em>JAMA</em>, 316(22), pp. 2402–2410. Available at:
         <a href="https://jamanetwork.com/journals/jama/article-abstract/2588763" target="_blank">
           https://jamanetwork.com/journals/jama/article-abstract/2588763
         </a>
       </p>
 
-      <p>
-        Ruamviboonsuk, P. et al. (2022) ‘Real-time diabetic retinopathy screening by deep learning in a community clinical setting’, <em>Digital Health</em>, 8, 1–12. Available at:
-        <a href="https://pubmed.ncbi.nlm.nih.gov/35272972/" target="_blank">
-          https://doi.org/10.1177/20552076221090023
-        </a>
-      </p>
-
-      <p>
+      <p id="ref-kcl">
         King’s College London (2024) ‘NHS data enables AI model for optimising diabetic eye screening’, <em>King’s College London News</em>. Available at:
         <a href="https://www.kcl.ac.uk/news/nhs-data-enables-ai-model-for-optimising-diabetic-eye-screening" target="_blank">
           https://www.kcl.ac.uk/news/nhs-data-enables-ai-model-for-optimising-diabetic-eye-screening
         </a>
       </p>
+
+      <p id="ref-ruamviboonsuk">
+        Ruamviboonsuk, P. et al. (2022) ‘Real-time diabetic retinopathy screening by deep learning in a multisite national screening programme: a prospective interventional cohort study’, <em>The Lancet Digital Health</em>, 4(4), pp. e235–e244. Available at:
+        <a href="https://pubmed.ncbi.nlm.nih.gov/35272972/" target="_blank">
+          https://pubmed.ncbi.nlm.nih.gov/35272972/
+        </a>
+      </p>
+
+      <p id="ref-ting">
+        Ting, D.S.W. et al. (2017) ‘Development and validation of a deep learning system for diabetic retinopathy and related eye diseases using retinal images from multiethnic populations with diabetes’, <em>JAMA</em>, 318(22), pp. 2211–2223. Available at:
+        <a href="https://doi.org/10.1001/jama.2017.18152" target="_blank">
+          https://doi.org/10.1001/jama.2017.18152
+        </a>
+      </p>
+
 
     </section>
 
@@ -371,4 +425,3 @@
 
 </body>
 </html>
-
